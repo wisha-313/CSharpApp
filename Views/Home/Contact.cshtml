@@ -1,0 +1,425 @@
+﻿@{
+    ViewData["Title"] = "Contact AuraLux";
+}
+
+<div class="contact-section">
+    <div class="container">
+        <div class="text-center mb-5">
+            <h1 class="display-4 fw-bold">Get in <span class="contact-highlight">Touch</span></h1>
+            <p class="lead text-muted">We'd love to hear from you! Connect with the AuraLux team.</p>
+        </div>
+
+        <div class="row">
+            <div class="col-md-4 mb-3">
+                <div class="contact-card text-center">
+                    <div class="contact-icon"><i class="fas fa-map-marker-alt"></i></div>
+                    <h5>Our Boutique</h5>
+                    <p class="text-muted">123 Luxury Avenue<br />New York, NY 10001</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="contact-card text-center">
+                    <div class="contact-icon"><i class="fas fa-phone"></i></div>
+                    <h5>Call Us</h5>
+                    <p class="text-muted">+1 (555) 123-4567<br />+1 (555) 987-6543</p>
+                </div>
+            </div>
+
+            <div class="col-md-4 mb-3">
+                <div class="contact-card text-center">
+                    <div class="contact-icon"><i class="fas fa-envelope"></i></div>
+                    <h5>Email Us</h5>
+                    <p class="text-muted">info@auralux.com<br />support@auralux.com</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="card shadow-lg mt-4">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-paper-plane"></i> Send Us a Message</h5>
+            </div>
+            <div class="card-body">
+                <form>
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Your Name</label>
+                            <input type="text" class="form-control" placeholder="Enter your name" />
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <label class="form-label">Your Email</label>
+                            <input type="email" class="form-control" placeholder="Enter your email" />
+                        </div>
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Subject</label>
+                        <input type="text" class="form-control" placeholder="Enter subject" />
+                    </div>
+                    <div class="mb-3">
+                        <label class="form-label">Message</label>
+                        <textarea class="form-control" rows="4" placeholder="Write your message here..."></textarea>
+                    </div>
+                    <button type="submit" class="btn btn-primary">
+                        <i class="fas fa-paper-plane"></i> Send Message
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h5><i class="fas fa-clock text-primary"></i> Working Hours</h5>
+                        <p class="mb-1"><strong>Mon - Fri:</strong> 9:00 AM - 6:00 PM</p>
+                        <p class="mb-0"><strong>Sat - Sun:</strong> Closed</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6">
+                <div class="card shadow">
+                    <div class="card-body text-center">
+                        <h5><i class="fas fa-share-alt text-primary"></i> Follow Us</h5>
+                        <div class="social-links mt-2">
+                            <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-facebook-f"></i></a>
+                            <a href="#" class="btn btn-outline-info btn-sm rounded-circle"><i class="fab fa-twitter"></i></a>
+                            <a href="#" class="btn btn-outline-danger btn-sm rounded-circle"><i class="fab fa-instagram"></i></a>
+                            <a href="#" class="btn btn-outline-primary btn-sm rounded-circle"><i class="fab fa-linkedin-in"></i></a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    .contact-section {
+        padding: 40px 0 60px;
+        background: #faf8f6;
+        min-height: 100vh;
+    }
+
+    .contact-highlight {
+        color: #d4af37;
+        position: relative;
+    }
+
+        .contact-highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(212, 175, 55, 0.2);
+            border-radius: 4px;
+            z-index: -1;
+        }
+
+    .display-4 {
+        font-size: 3.2rem;
+        font-weight: 800;
+        font-family: 'Playfair Display', serif;
+        color: #1a1a1a;
+    }
+
+    .lead {
+        font-size: 1.2rem;
+        color: #888;
+        font-weight: 300;
+    }
+
+    .contact-card {
+        background: white;
+        padding: 30px 20px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        transition: all 0.4s ease;
+        height: 100%;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+        .contact-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
+            border-color: #d4af37;
+        }
+
+    .contact-icon {
+        width: 65px;
+        height: 65px;
+        line-height: 65px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d4af37, #f8e8e8);
+        color: #1a1a1a;
+        font-size: 26px;
+        display: inline-block;
+        margin-bottom: 15px;
+        transition: all 0.4s ease;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .contact-card:hover .contact-icon {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .contact-card h5 {
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 8px;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .contact-card p {
+        font-size: 0.95rem;
+        color: #888;
+        margin-bottom: 0;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.15) !important;
+        }
+
+    .card-header {
+        background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+        color: white;
+        padding: 18px 25px;
+        border: none;
+    }
+
+        .card-header h5 {
+            font-weight: 700;
+            margin: 0;
+            color: #d4af37;
+        }
+
+            .card-header h5 i {
+                margin-right: 10px;
+                color: #d4af37;
+            }
+
+    .card-body {
+        padding: 25px;
+        background: white;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #555;
+        margin-bottom: 6px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 2px solid #e0e0e0;
+        transition: all 0.3s ease;
+        background: #fafafa;
+    }
+
+        .form-control:focus {
+            border-color: #d4af37;
+            box-shadow: 0 0 0 0.2rem rgba(212, 175, 55, 0.25);
+            background: white;
+        }
+
+        .form-control::placeholder {
+            color: #aaa;
+        }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #d4af37, #c5a032);
+        border: none;
+        border-radius: 25px;
+        padding: 12px 35px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            color: #1a1a1a;
+        }
+
+        .btn-primary i {
+            margin-right: 8px;
+        }
+
+    .text-primary {
+        color: #d4af37 !important;
+    }
+
+    .social-links .btn {
+        width: 42px;
+        height: 42px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-width: 2px;
+        transition: all 0.3s ease;
+        margin: 0 3px;
+        font-size: 16px;
+    }
+
+        .social-links .btn:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 8px 25px rgba(212, 175, 55, 0.3);
+        }
+
+    .btn-outline-primary {
+        border-color: #d4af37;
+        color: #d4af37;
+    }
+
+        .btn-outline-primary:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+        }
+
+    .btn-outline-info {
+        border-color: #17a2b8;
+        color: #17a2b8;
+    }
+
+        .btn-outline-info:hover {
+            background: #17a2b8;
+            color: white;
+        }
+
+    .btn-outline-danger {
+        border-color: #dc3545;
+        color: #dc3545;
+    }
+
+        .btn-outline-danger:hover {
+            background: #dc3545;
+            color: white;
+        }
+
+    .btn-outline-secondary {
+        border-color: #6c757d;
+        color: #6c757d;
+    }
+
+        .btn-outline-secondary:hover {
+            background: #6c757d;
+            color: white;
+        }
+
+    .btn-outline-warning {
+        border-color: #ffc107;
+        color: #ffc107;
+    }
+
+        .btn-outline-warning:hover {
+            background: #ffc107;
+            color: #1a1a1a;
+        }
+
+    @@media (max-width: 992px) {
+        .contact-card {
+            padding: 25px 15px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .contact-section {
+            padding: 30px 0 40px;
+        }
+
+        .display-4 {
+            font-size: 2.2rem;
+        }
+
+        .lead {
+            font-size: 1rem;
+        }
+
+        .contact-card {
+            padding: 20px 15px;
+            margin-bottom: 10px;
+        }
+
+        .contact-icon {
+            width: 55px;
+            height: 55px;
+            line-height: 55px;
+            font-size: 22px;
+        }
+
+        .contact-card h5 {
+            font-size: 1rem;
+        }
+
+        .contact-card p {
+            font-size: 0.85rem;
+        }
+
+        .card-body {
+            padding: 20px;
+        }
+
+        .card-header {
+            padding: 15px 20px;
+        }
+
+            .card-header h5 {
+                font-size: 1rem;
+            }
+
+        .btn-primary {
+            padding: 10px 25px;
+            font-size: 0.9rem;
+            width: 100%;
+        }
+
+        .social-links .btn {
+            width: 38px;
+            height: 38px;
+            font-size: 14px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .display-4 {
+            font-size: 1.8rem;
+        }
+
+        .contact-card {
+            padding: 15px 10px;
+        }
+
+        .contact-icon {
+            width: 48px;
+            height: 48px;
+            line-height: 48px;
+            font-size: 18px;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+    }
+</style>

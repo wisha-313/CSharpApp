@@ -1,0 +1,397 @@
+﻿@{
+    ViewData["Title"] = "Categories - AuraLux";
+}
+
+@model IEnumerable<CSharpApp.Models.Category>
+
+<div class="category-section">
+    <div class="container">
+        <div class="section-header">
+            <div>
+                <h2><i class="fas fa-tags"></i> Our Collections</h2>
+                <p class="text-muted">Manage your fashion categories</p>
+            </div>
+            <a href="@Url.Action("Create")" class="btn btn-primary">
+                <i class="fas fa-plus-circle"></i> Add New Category
+            </a>
+        </div>
+
+        @if (TempData["Success"] != null)
+        {
+            <div class="alert alert-success">
+                <i class="fas fa-check-circle"></i> @TempData["Success"]
+            </div>
+        }
+        @if (TempData["Error"] != null)
+        {
+            <div class="alert alert-danger">
+                <i class="fas fa-exclamation-circle"></i> @TempData["Error"]
+            </div>
+        }
+
+        <div class="card shadow-lg">
+            <div class="card-header">
+                <h5 class="mb-0"><i class="fas fa-list"></i> All Categories</h5>
+            </div>
+            <div class="card-body">
+                <div class="table-responsive">
+                    <table class="table table-hover">
+                        <thead>
+                            <tr>
+                                <th>#</th>
+                                <th>Icon</th>
+                                <th>Category Name</th>
+                                <th>Description</th>
+                                <th>Status</th>
+                                <th>Order</th>
+                                <th>Created</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            @if (Model != null && Model.Any())
+                            {
+                                int counter = 1;
+                                foreach (var category in Model)
+                                {
+                                    <tr>
+                                        <td>@counter</td>
+                                        <td>
+                                            @if (!string.IsNullOrEmpty(category.Icon))
+                                            {
+                                                <i class="@category.Icon" style="font-size: 24px; color: #d4af37;"></i>
+                                            }
+                                            else
+                                            {
+                                                <i class="fas fa-tag" style="font-size: 24px; color: #999;"></i>
+                                            }
+                                        </td>
+                                        <td><strong>@category.CategoryName</strong></td>
+                                        <td>@(string.IsNullOrEmpty(category.Description) ? "N/A" : category.Description)</td>
+                                        <td>
+                                            @if (category.IsActive)
+                                            {
+                                                <span class="badge bg-success"><i class="fas fa-check-circle"></i> Active</span>
+                                            }
+                                            else
+                                            {
+                                                <span class="badge bg-danger"><i class="fas fa-times-circle"></i> Inactive</span>
+                                            }
+                                        </td>
+                                        <td>@category.DisplayOrder</td>
+                                        <td>@category.CreatedAt.ToString("MMM dd, yyyy")</td>
+                                        <td>
+                                            <div class="btn-group" role="group">
+                                                <a href="@Url.Action("Details", new { id = category.Id })"
+                                                   class="btn btn-sm btn-info" title="View Details">
+                                                    <i class="fas fa-eye"></i>
+                                                </a>
+                                                <a href="@Url.Action("Edit", new { id = category.Id })"
+                                                   class="btn btn-sm btn-warning" title="Edit">
+                                                    <i class="fas fa-edit"></i>
+                                                </a>
+                                                <a href="@Url.Action("Delete", new { id = category.Id })"
+                                                   class="btn btn-sm btn-danger" title="Delete">
+                                                    <i class="fas fa-trash-alt"></i>
+                                                </a>
+                                            </div>
+                                        </td>
+                                    </tr>
+                                    counter++;
+                                }
+                            }
+                            else
+                            {
+                                <tr>
+                                    <td colspan="8" class="text-center py-5">
+                                        <i class="fas fa-folder-open fa-3x d-block mb-3" style="color: #ccc;"></i>
+                                        <h5>No categories found</h5>
+                                        <p class="text-muted">Click "Add New Category" to create your first collection.</p>
+                                    </td>
+                                </tr>
+                            }
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    .category-section {
+        padding: 30px 0 60px;
+        background: #faf8f6;
+        min-height: 100vh;
+    }
+
+    .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 30px;
+        padding-bottom: 15px;
+        border-bottom: 2px solid rgba(212, 175, 55, 0.2);
+    }
+
+        .section-header h2 {
+            font-size: 2rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            font-family: 'Playfair Display', serif;
+            margin: 0;
+        }
+
+            .section-header h2 i {
+                color: #d4af37;
+                margin-right: 10px;
+            }
+
+        .section-header .text-muted {
+            color: #888 !important;
+            font-weight: 300;
+            margin: 0;
+        }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #d4af37, #c5a032);
+        border: none;
+        border-radius: 25px;
+        padding: 10px 25px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        font-size: 0.85rem;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+            color: #1a1a1a;
+        }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        transition: all 0.3s ease;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+        .card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.1);
+        }
+
+    .card-header {
+        background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+        color: white;
+        padding: 18px 25px;
+        border: none;
+    }
+
+        .card-header h5 {
+            font-weight: 700;
+            margin: 0;
+            color: #d4af37;
+        }
+
+            .card-header h5 i {
+                margin-right: 10px;
+                color: #d4af37;
+            }
+
+    .card-body {
+        padding: 25px;
+        background: white;
+    }
+
+    .table thead th {
+        background: #f8f6f0;
+        color: #1a1a1a;
+        font-weight: 700;
+        text-transform: uppercase;
+        font-size: 0.75rem;
+        letter-spacing: 0.5px;
+        border-bottom: 2px solid #d4af37;
+        padding: 15px;
+    }
+
+    .table tbody tr {
+        transition: all 0.2s ease;
+    }
+
+        .table tbody tr:hover {
+            background: #f8f6f0;
+            transform: scale(1.01);
+        }
+
+    .table tbody td {
+        padding: 15px;
+        vertical-align: middle;
+    }
+
+    .badge {
+        padding: 6px 12px;
+        font-weight: 600;
+        border-radius: 50px;
+        font-size: 0.75rem;
+    }
+
+    .badge-success {
+        background: #d4af37;
+        color: #1a1a1a;
+    }
+
+    .badge-danger {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-group .btn {
+        border-radius: 8px !important;
+        margin: 0 3px;
+        padding: 6px 12px;
+        transition: all 0.2s ease;
+        font-size: 0.8rem;
+    }
+
+        .btn-group .btn:hover {
+            transform: scale(1.1);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+        }
+
+    .btn-info {
+        background: #17a2b8;
+        color: white;
+        border: none;
+    }
+
+        .btn-info:hover {
+            background: #138496;
+            color: white;
+        }
+
+    .btn-warning {
+        background: #ffc107;
+        color: #1a1a1a;
+        border: none;
+    }
+
+        .btn-warning:hover {
+            background: #e0a800;
+            color: #1a1a1a;
+        }
+
+    .btn-danger {
+        background: #dc3545;
+        color: white;
+        border: none;
+    }
+
+        .btn-danger:hover {
+            background: #c82333;
+            color: white;
+        }
+
+    .alert {
+        border: none;
+        border-radius: 12px;
+        padding: 15px 20px;
+    }
+
+    .alert-success {
+        background: #f8f6f0;
+        color: #1a1a1a;
+        border-left: 4px solid #d4af37;
+    }
+
+        .alert-success i {
+            color: #d4af37;
+        }
+
+    .alert-danger {
+        background: #fdf0ed;
+        color: #721c24;
+        border-left: 4px solid #dc3545;
+    }
+
+        .alert-danger i {
+            color: #dc3545;
+        }
+
+    .text-center.py-5 i {
+        color: #ccc;
+    }
+
+    .text-center.py-5 h5 {
+        color: #1a1a1a;
+        font-weight: 700;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .text-center.py-5 .text-muted {
+        color: #888 !important;
+        font-weight: 300;
+    }
+
+    @@media (max-width: 768px) {
+        .section-header {
+            flex-direction: column;
+            align-items: flex-start;
+            gap: 15px;
+        }
+
+            .section-header h2 {
+                font-size: 1.6rem;
+            }
+
+        .btn-primary {
+            width: 100%;
+            text-align: center;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .table-responsive {
+            font-size: 0.85rem;
+        }
+
+        .btn-group .btn {
+            padding: 4px 8px;
+            font-size: 0.7rem;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .section-header h2 {
+            font-size: 1.3rem;
+        }
+
+        .table thead th {
+            font-size: 0.65rem;
+            padding: 8px;
+        }
+
+        .table tbody td {
+            padding: 8px;
+            font-size: 0.75rem;
+        }
+
+        .btn-group .btn {
+            padding: 3px 6px;
+            font-size: 0.65rem;
+        }
+
+            .btn-group .btn i {
+                font-size: 0.7rem;
+            }
+    }
+</style>

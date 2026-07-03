@@ -1,0 +1,259 @@
+﻿@{
+    ViewData["Title"] = "Edit Category - AuraLux";
+}
+
+@model CSharpApp.Models.Category
+
+<div class="category-form-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg">
+                    <div class="card-header">
+                        <h4 class="mb-0"><i class="fas fa-edit"></i> Edit Collection</h4>
+                    </div>
+                    <div class="card-body">
+                        <form asp-action="Edit" method="post">
+                            <input type="hidden" asp-for="Id" />
+                            <input type="hidden" asp-for="CreatedAt" />
+
+                            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="CategoryName" class="form-label">
+                                    <i class="fas fa-tag"></i> Category Name
+                                </label>
+                                <input asp-for="CategoryName" class="form-control" placeholder="Enter category name" />
+                                <span asp-validation-for="CategoryName" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="Icon" class="form-label">
+                                    <i class="fas fa-icons"></i> Icon Class
+                                </label>
+                                <input asp-for="Icon" class="form-control" placeholder="e.g., fas fa-shoe-prints" />
+                                <small class="text-muted">Enter Font Awesome icon class (e.g., fas fa-tshirt, fas fa-gem)</small>
+                                <span asp-validation-for="Icon" class="text-danger"></span>
+                            </div>
+
+                            <div class="form-group mb-3">
+                                <label asp-for="Description" class="form-label">
+                                    <i class="fas fa-align-left"></i> Description
+                                </label>
+                                <textarea asp-for="Description" class="form-control" rows="3" placeholder="Enter category description"></textarea>
+                                <span asp-validation-for="Description" class="text-danger"></span>
+                            </div>
+
+                            <div class="row">
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="DisplayOrder" class="form-label">
+                                            <i class="fas fa-sort-numeric-up"></i> Display Order
+                                        </label>
+                                        <input asp-for="DisplayOrder" class="form-control" type="number" min="0" />
+                                        <span asp-validation-for="DisplayOrder" class="text-danger"></span>
+                                    </div>
+                                </div>
+                                <div class="col-md-6">
+                                    <div class="form-group mb-3">
+                                        <label asp-for="IsActive" class="form-label">
+                                            <i class="fas fa-toggle-on"></i> Status
+                                        </label>
+                                        <div class="form-check form-switch mt-2">
+                                            <input asp-for="IsActive" class="form-check-input" type="checkbox" />
+                                            <label class="form-check-label" for="IsActive">Active</label>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <div class="d-flex gap-2 mt-4">
+                                <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                    <i class="fas fa-arrow-left"></i> Back
+                                </a>
+                                <button type="submit" class="btn btn-primary">
+                                    <i class="fas fa-save"></i> Update Category
+                                </button>
+                            </div>
+                        </form>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    .category-form-section {
+        padding: 40px 0 60px;
+        background: #faf8f6;
+        min-height: 80vh;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+    .card-header {
+        background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+        color: white;
+        padding: 18px 25px;
+        border: none;
+    }
+
+    .card-header h4 {
+        font-weight: 700;
+        margin: 0;
+        color: #d4af37;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .card-header h4 i {
+        margin-right: 10px;
+        color: #d4af37;
+    }
+
+    .card-body {
+        padding: 30px;
+        background: white;
+    }
+
+    .form-group label {
+        font-weight: 600;
+        color: #1a1a1a;
+        margin-bottom: 6px;
+        font-size: 0.95rem;
+    }
+
+    .form-group label i {
+        color: #d4af37;
+        margin-right: 8px;
+        width: 20px;
+    }
+
+    .form-control {
+        border-radius: 10px;
+        padding: 12px 15px;
+        border: 2px solid #e8e4e0;
+        font-size: 1rem;
+        transition: all 0.3s ease;
+        background: #faf8f6;
+        color: #1a1a1a;
+    }
+
+    .form-control:focus {
+        border-color: #d4af37;
+        box-shadow: 0 0 0 4px rgba(212, 175, 55, 0.15);
+        background: white;
+        outline: none;
+    }
+
+    .form-control::placeholder {
+        color: #aaa;
+        font-size: 0.95rem;
+    }
+
+    textarea.form-control {
+        resize: vertical;
+        min-height: 80px;
+    }
+
+    .text-muted {
+        color: #888 !important;
+        font-size: 0.8rem;
+        display: block;
+        margin-top: 4px;
+    }
+
+    .text-danger {
+        color: #dc3545;
+        font-size: 0.85rem;
+        display: block;
+        margin-top: 5px;
+        font-weight: 500;
+    }
+
+    .form-check-input:checked {
+        background-color: #d4af37;
+        border-color: #d4af37;
+    }
+
+    .form-check-label {
+        font-weight: 500;
+        color: #555;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #d4af37, #c5a032);
+        border: none;
+        border-radius: 25px;
+        padding: 10px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: #1a1a1a;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .btn-primary:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 10px 30px rgba(212, 175, 55, 0.3);
+        color: #1a1a1a;
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: white;
+    }
+
+    .btn-secondary:hover {
+        background: #5a6268;
+        transform: translateY(-3px);
+        color: white;
+    }
+
+    .d-flex {
+        display: flex;
+        gap: 10px;
+    }
+
+    @@media (max-width: 768px) {
+        .card-body {
+            padding: 20px;
+        }
+
+        .d-flex {
+            flex-direction: column;
+        }
+
+        .d-flex .btn {
+            width: 100%;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .card-body {
+            padding: 15px;
+        }
+
+        .form-control {
+            padding: 10px 12px;
+            font-size: 0.9rem;
+        }
+
+        .card-header h4 {
+            font-size: 1.2rem;
+        }
+    }
+</style>

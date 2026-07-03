@@ -1,0 +1,258 @@
+﻿@{
+    ViewData["Title"] = "Delete Category - AuraLux";
+}
+
+@model CSharpApp.Models.Category
+
+<div class="delete-section">
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8">
+                <div class="card shadow-lg border-danger">
+                    <div class="card-header">
+                        <h4 class="mb-0"><i class="fas fa-trash-alt"></i> Delete Collection</h4>
+                    </div>
+                    <div class="card-body">
+                        <div class="alert alert-danger">
+                            <i class="fas fa-exclamation-triangle"></i>
+                            <strong>Are you sure you want to delete this category?</strong>
+                            <p class="mb-0 mt-2">This action cannot be undone.</p>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="category-icon-box">
+                                    @if (!string.IsNullOrEmpty(Model.Icon))
+                                    {
+                                        <i class="@Model.Icon" style="font-size: 60px; color: #d4af37;"></i>
+                                    }
+                                    else
+                                    {
+                                        <i class="fas fa-tag" style="font-size: 60px; color: #999;"></i>
+                                    }
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <dl class="row">
+                                    <dt class="col-sm-4">Name</dt>
+                                    <dd class="col-sm-8">@Model.CategoryName</dd>
+
+                                    <dt class="col-sm-4">Description</dt>
+                                    <dd class="col-sm-8">@(string.IsNullOrEmpty(Model.Description) ? "N/A" : Model.Description)</dd>
+
+                                    <dt class="col-sm-4">Status</dt>
+                                    <dd class="col-sm-8">
+                                        @if (Model.IsActive)
+                                        {
+                                            <span class="badge bg-success">Active</span>
+                                        }
+                                        else
+                                        {
+                                            <span class="badge bg-danger">Inactive</span>
+                                        }
+                                    </dd>
+
+                                    <dt class="col-sm-4">Order</dt>
+                                    <dd class="col-sm-8">@Model.DisplayOrder</dd>
+
+                                    <dt class="col-sm-4">Created</dt>
+                                    <dd class="col-sm-8">@Model.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")</dd>
+                                </dl>
+                            </div>
+                        </div>
+
+                        <div class="d-flex gap-2 mt-4 justify-content-end">
+                            <a href="@Url.Action("Index")" class="btn btn-secondary">
+                                <i class="fas fa-arrow-left"></i> Cancel
+                            </a>
+                            <form asp-action="Delete" method="post">
+                                <input type="hidden" asp-for="Id" />
+                                <button type="submit" class="btn btn-danger">
+                                    <i class="fas fa-trash-alt"></i> Confirm Delete
+                                </button>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    .delete-section {
+        padding: 40px 0 60px;
+        background: #faf8f6;
+        min-height: 80vh;
+    }
+
+    .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+        .card.border-danger {
+            border: 2px solid #dc3545 !important;
+        }
+
+    .card-header {
+        background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+        color: white;
+        padding: 18px 25px;
+        border: none;
+    }
+
+        .card-header h4 {
+            font-weight: 700;
+            margin: 0;
+            color: #dc3545;
+            font-family: 'Playfair Display', serif;
+        }
+
+            .card-header h4 i {
+                margin-right: 10px;
+                color: #dc3545;
+            }
+
+    .card-body {
+        padding: 30px;
+        background: white;
+    }
+
+    .alert-danger {
+        border: none;
+        border-radius: 12px;
+        background: #fdf0ed;
+        color: #721c24;
+        border-left: 4px solid #dc3545;
+    }
+
+        .alert-danger i {
+            color: #dc3545;
+            margin-right: 10px;
+        }
+
+    .category-icon-box {
+        text-align: center;
+        padding: 30px;
+        background: #f8f6f0;
+        border-radius: 15px;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        height: 100%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+
+    dl {
+        margin: 0;
+    }
+
+    dt {
+        font-weight: 600;
+        color: #1a1a1a;
+    }
+
+    dd {
+        color: #555;
+        font-weight: 300;
+    }
+
+    .badge {
+        padding: 6px 12px;
+        font-weight: 600;
+        border-radius: 50px;
+        font-size: 0.75rem;
+    }
+
+    .badge-success {
+        background: #d4af37;
+        color: #1a1a1a;
+    }
+
+    .badge-danger {
+        background: #dc3545;
+        color: white;
+    }
+
+    .btn-secondary {
+        background: #6c757d;
+        border: none;
+        border-radius: 25px;
+        padding: 10px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: white;
+    }
+
+        .btn-secondary:hover {
+            background: #5a6268;
+            transform: translateY(-3px);
+            color: white;
+        }
+
+    .btn-danger {
+        background: linear-gradient(135deg, #dc3545, #c82333);
+        border: none;
+        border-radius: 25px;
+        padding: 10px 30px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        color: white;
+    }
+
+        .btn-danger:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(220, 53, 69, 0.3);
+            color: white;
+        }
+
+    .d-flex {
+        display: flex;
+        gap: 10px;
+    }
+
+    @@media (max-width: 768px) {
+        .card-body {
+            padding: 20px;
+        }
+
+        .category-icon-box {
+            margin-bottom: 15px;
+        }
+
+        .d-flex {
+            flex-direction: column;
+        }
+
+            .d-flex .btn {
+                width: 100%;
+            }
+
+            .d-flex form {
+                width: 100%;
+            }
+
+                .d-flex form .btn {
+                    width: 100%;
+                }
+    }
+
+    @@media (max-width: 480px) {
+        .card-body {
+            padding: 15px;
+        }
+
+        dl {
+            font-size: 0.9rem;
+        }
+
+        .card-header h4 {
+            font-size: 1.2rem;
+        }
+    }
+</style>

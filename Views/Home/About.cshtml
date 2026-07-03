@@ -1,0 +1,342 @@
+﻿@{
+    ViewData["Title"] = "About AuraLux";
+}
+
+<div class="about-section">
+    <div class="container">
+        <div class="about-header text-center">
+            <h1>About <span class="highlight">AuraLux</span></h1>
+            <p class="subtitle">Discover the essence of luxury fashion</p>
+        </div>
+
+        <div class="about-content">
+            <div class="row">
+                <div class="col-md-6">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-crown"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>To redefine luxury fashion by offering timeless elegance and premium quality that empowers every individual to express their unique style.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-heart"></i>
+                        </div>
+                        <h3>Our Passion</h3>
+                        <p>We are passionate about fashion that tells a story. Every piece in our collection is curated with love and attention to detail.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-gem"></i>
+                        </div>
+                        <h3>Quality Craftsmanship</h3>
+                        <p>From luxurious fabrics to impeccable designs, we bring you fashion that stands the test of time with unmatched elegance.</p>
+                    </div>
+                </div>
+
+                <div class="col-md-6">
+                    <div class="about-card">
+                        <div class="about-icon">
+                            <i class="fas fa-sparkles"></i>
+                        </div>
+                        <h3>Timeless Elegance</h3>
+                        <p>Our collections are designed to make you feel confident, beautiful, and effortlessly stylish for every occasion.</p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-stats text-center">
+                <div class="row">
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h2>1000+</h2>
+                            <p>Happy Clients</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h2>200+</h2>
+                            <p>Fashion Categories</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h2>98%</h2>
+                            <p>Satisfaction Rate</p>
+                        </div>
+                    </div>
+                    <div class="col-md-3">
+                        <div class="stat-box">
+                            <h2>24/7</h2>
+                            <p>Luxury Support</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="about-quote text-center">
+                <p class="quote-text">"Luxury is not about money. It's about quality, style, and the feeling of being truly yourself."</p>
+                <p class="quote-author">— AuraLux Team</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    .about-section {
+        padding: 60px 0;
+        background: #faf8f6;
+        min-height: 100vh;
+    }
+
+    .about-header h1 {
+        font-size: 3.5rem;
+        font-weight: 900;
+        color: #1a1a1a;
+        margin-bottom: 10px;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .about-header .highlight {
+        color: #d4af37;
+        position: relative;
+    }
+
+        .about-header .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #d4af37;
+            border-radius: 2px;
+            opacity: 0.4;
+        }
+
+    .about-header .subtitle {
+        font-size: 1.2rem;
+        color: #888;
+        margin-top: 15px;
+        margin-bottom: 40px;
+        font-weight: 300;
+        letter-spacing: 2px;
+    }
+
+    .about-content {
+        max-width: 1100px;
+        margin: 0 auto;
+    }
+
+    .about-card {
+        background: white;
+        padding: 35px 30px;
+        border-radius: 15px;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        margin-bottom: 25px;
+        transition: all 0.4s ease;
+        height: 100%;
+        text-align: center;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+        position: relative;
+        overflow: hidden;
+    }
+
+        .about-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #d4af37, #f8e8e8, #d4af37);
+            opacity: 0;
+            transition: all 0.4s ease;
+        }
+
+        .about-card:hover::before {
+            opacity: 1;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
+            border-color: rgba(212, 175, 55, 0.2);
+        }
+
+    .about-icon {
+        width: 80px;
+        height: 80px;
+        line-height: 80px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #d4af37, #f8e8e8);
+        color: #1a1a1a;
+        font-size: 32px;
+        display: inline-block;
+        text-align: center;
+        margin-bottom: 18px;
+        transition: all 0.4s ease;
+        box-shadow: 0 4px 15px rgba(212, 175, 55, 0.2);
+    }
+
+    .about-card:hover .about-icon {
+        transform: scale(1.1) rotate(5deg);
+        box-shadow: 0 8px 30px rgba(212, 175, 55, 0.3);
+    }
+
+    .about-card h3 {
+        font-size: 1.4rem;
+        font-weight: 700;
+        color: #1a1a1a;
+        margin-bottom: 12px;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .about-card p {
+        color: #666;
+        line-height: 1.8;
+        font-size: 0.95rem;
+        font-weight: 300;
+    }
+
+    .about-stats {
+        margin-top: 30px;
+        padding: 50px 30px;
+        background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+        border-radius: 15px;
+        box-shadow: 0 10px 40px rgba(0, 0, 0, 0.2);
+        border: 1px solid rgba(212, 175, 55, 0.2);
+    }
+
+    .stat-box h2 {
+        font-size: 2.8rem;
+        font-weight: 800;
+        color: #d4af37;
+        margin-bottom: 5px;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .stat-box p {
+        color: rgba(255, 255, 255, 0.7);
+        font-size: 1rem;
+        font-weight: 400;
+        letter-spacing: 2px;
+        text-transform: uppercase;
+    }
+
+    .stat-box {
+        padding: 15px 0;
+        transition: all 0.3s ease;
+    }
+
+        .stat-box:hover {
+            transform: scale(1.05);
+        }
+
+    .about-quote {
+        margin-top: 40px;
+        padding: 30px;
+        background: white;
+        border-radius: 15px;
+        border-left: 5px solid #d4af37;
+    }
+
+        .about-quote .quote-text {
+            font-size: 1.4rem;
+            font-style: italic;
+            color: #333;
+            font-weight: 300;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+
+        .about-quote .quote-author {
+            color: #d4af37;
+            font-weight: 600;
+            font-size: 1rem;
+            letter-spacing: 1px;
+        }
+
+    @@media (max-width: 992px) {
+        .about-card {
+            padding: 25px;
+        }
+    }
+
+    @@media (max-width: 768px) {
+        .about-section {
+            padding: 40px 0;
+        }
+
+        .about-header h1 {
+            font-size: 2.5rem;
+        }
+
+        .about-header .subtitle {
+            font-size: 1rem;
+        }
+
+        .about-card {
+            padding: 20px;
+            margin-bottom: 15px;
+        }
+
+            .about-card h3 {
+                font-size: 1.2rem;
+            }
+
+        .about-stats {
+            padding: 30px 15px;
+        }
+
+        .stat-box h2 {
+            font-size: 2rem;
+        }
+
+        .stat-box p {
+            font-size: 0.85rem;
+        }
+
+        .about-icon {
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            font-size: 24px;
+        }
+
+        .about-quote .quote-text {
+            font-size: 1.1rem;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .about-header h1 {
+            font-size: 2rem;
+        }
+
+        .about-header .subtitle {
+            font-size: 0.9rem;
+        }
+
+        .stat-box h2 {
+            font-size: 1.6rem;
+        }
+
+        .about-card {
+            padding: 15px;
+        }
+
+            .about-card p {
+                font-size: 0.85rem;
+            }
+    }
+</style>

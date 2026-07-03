@@ -1,0 +1,410 @@
+﻿@{
+    ViewData["Title"] = "AuraLux - Home";
+}
+
+<div class="hero-section">
+    <div class="container text-center">
+        <div class="hero-content">
+            <p class="hero-tagline">✨ Discover Your Inner Glow ✨</p>
+            <h1 class="display-3 fw-bold">Welcome to <span class="highlight">AuraLux</span></h1>
+            <p class="lead">Luxury fashion that defines your style. Timeless elegance, premium quality.</p>
+            @if (!User.Identity.IsAuthenticated)
+            {
+                <div class="mt-4">
+                    <a href="@Url.Action("Register")" class="btn btn-primary btn-lg">
+                        <i class="fas fa-crown"></i> Join AuraLux
+                    </a>
+                    <a href="@Url.Action("Login")" class="btn btn-outline-light btn-lg ms-2">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </a>
+                </div>
+            }
+            else
+            {
+                <div class="mt-4">
+                    <p class="lead welcome-text">Welcome back, <strong>@User.Identity.Name</strong>!</p>
+                    <p class="lead-sub">Continue exploring the world of luxury fashion.</p>
+                </div>
+            }
+        </div>
+    </div>
+</div>
+
+<div class="container mt-5">
+    <div class="section-title text-center">
+        <h2>Our <span>Collections</span></h2>
+        <p>Discover the finest fashion categories curated just for you</p>
+    </div>
+
+    <div class="row">
+        <div class="col-md-3">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-shoe-prints"></i>
+                </div>
+                <h4>Footwear</h4>
+                <p>Luxury shoes for every occasion</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-tshirt"></i>
+                </div>
+                <h4>Apparel</h4>
+                <p>Premium clothing collections</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-gem"></i>
+                </div>
+                <h4>Accessories</h4>
+                <p>Complete your look with elegance</p>
+            </div>
+        </div>
+        <div class="col-md-3">
+            <div class="feature-card">
+                <div class="feature-icon">
+                    <i class="fas fa-handbag"></i>
+                </div>
+                <h4>Bags</h4>
+                <p>Carry luxury with you</p>
+            </div>
+        </div>
+    </div>
+
+    @if (User.Identity.IsAuthenticated)
+    {
+        <div class="admin-section mt-5">
+            <div class="card shadow-lg">
+                <div class="card-header">
+                    <h5 class="mb-0"><i class="fas fa-tags"></i> Manage Categories</h5>
+                </div>
+                <div class="card-body">
+                    <p>Create, edit, and manage your fashion categories.</p>
+                    <a href="@Url.Action("Index", "Category")" class="btn btn-primary">
+                        <i class="fas fa-arrow-right"></i> Manage Categories
+                    </a>
+                </div>
+            </div>
+        </div>
+    }
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+<style>
+    .hero-section {
+        background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+        padding: 100px 0;
+        color: white;
+        border-radius: 0 0 50px 50px;
+        margin-bottom: 30px;
+        position: relative;
+        overflow: hidden;
+    }
+
+        .hero-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(212, 175, 55, 0.1), transparent 70%);
+            border-radius: 50%;
+            animation: glowPulse 8s ease-in-out infinite;
+        }
+
+    @@keyframes glowPulse {
+        0%, 100% {
+            transform: scale(1);
+            opacity: 0.5;
+        }
+
+        50% {
+            transform: scale(1.2);
+            opacity: 1;
+        }
+    }
+
+    .hero-content {
+        position: relative;
+        z-index: 1;
+    }
+
+    .hero-tagline {
+        font-size: 1rem;
+        color: #d4af37;
+        letter-spacing: 4px;
+        text-transform: uppercase;
+        font-weight: 300;
+        margin-bottom: 15px;
+    }
+
+    .hero-section .highlight {
+        color: #d4af37;
+        position: relative;
+    }
+
+        .hero-section .highlight::after {
+            content: '';
+            position: absolute;
+            bottom: 5px;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: #d4af37;
+            border-radius: 2px;
+            opacity: 0.5;
+        }
+
+    .hero-section .lead {
+        font-size: 1.3rem;
+        color: rgba(255, 255, 255, 0.7);
+        font-weight: 300;
+    }
+
+    .welcome-text {
+        font-size: 1.5rem;
+        color: #d4af37;
+    }
+
+        .welcome-text strong {
+            color: white;
+        }
+
+    .lead-sub {
+        color: rgba(255, 255, 255, 0.6);
+        font-size: 1rem;
+    }
+
+    .btn-primary {
+        background: linear-gradient(135deg, #d4af37, #c5a032);
+        border: none;
+        color: #1a1a1a;
+        border-radius: 25px;
+        padding: 14px 40px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 40px rgba(212, 175, 55, 0.4);
+            color: #1a1a1a;
+        }
+
+    .btn-outline-light {
+        border: 2px solid #d4af37;
+        color: #d4af37;
+        border-radius: 25px;
+        padding: 14px 40px;
+        font-weight: 600;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .btn-outline-light:hover {
+            background: #d4af37;
+            color: #1a1a1a;
+            transform: translateY(-3px);
+        }
+
+    .section-title {
+        margin-bottom: 40px;
+    }
+
+        .section-title h2 {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: #1a1a1a;
+            font-family: 'Playfair Display', serif;
+        }
+
+            .section-title h2 span {
+                color: #d4af37;
+            }
+
+        .section-title p {
+            color: #888;
+            font-weight: 300;
+            font-size: 1.1rem;
+        }
+
+    .feature-card {
+        background: white;
+        padding: 30px 20px;
+        border-radius: 15px;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+        transition: all 0.4s ease;
+        height: 100%;
+        border: 1px solid rgba(212, 175, 55, 0.1);
+    }
+
+        .feature-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 60px rgba(212, 175, 55, 0.15);
+            border-color: #d4af37;
+        }
+
+    .feature-icon {
+        width: 70px;
+        height: 70px;
+        line-height: 70px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, #f8e8e8, #faf8f6);
+        color: #d4af37;
+        font-size: 28px;
+        display: inline-block;
+        margin-bottom: 15px;
+        transition: all 0.4s ease;
+    }
+
+    .feature-card:hover .feature-icon {
+        background: linear-gradient(135deg, #d4af37, #c5a032);
+        color: white;
+        transform: scale(1.1) rotate(5deg);
+    }
+
+    .feature-card h4 {
+        font-weight: 700;
+        color: #1a1a1a;
+        font-family: 'Playfair Display', serif;
+    }
+
+    .feature-card p {
+        color: #888;
+        font-size: 0.95rem;
+        font-weight: 300;
+    }
+
+    .admin-section .card {
+        border: none;
+        border-radius: 15px;
+        overflow: hidden;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.06);
+    }
+
+    .admin-section .card-header {
+        background: linear-gradient(135deg, #1a1a1a, #2d2d2d);
+        color: white;
+        padding: 18px 25px;
+        border: none;
+    }
+
+        .admin-section .card-header h5 {
+            font-weight: 700;
+            margin: 0;
+            color: #d4af37;
+        }
+
+            .admin-section .card-header h5 i {
+                margin-right: 10px;
+                color: #d4af37;
+            }
+
+    .admin-section .card-body {
+        padding: 25px;
+        background: white;
+    }
+
+        .admin-section .card-body p {
+            color: #888;
+            font-weight: 300;
+        }
+
+    .admin-section .btn-primary {
+        background: linear-gradient(135deg, #d4af37, #c5a032);
+        border: none;
+        color: #1a1a1a;
+        border-radius: 25px;
+        padding: 12px 30px;
+        font-weight: 700;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+        .admin-section .btn-primary:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 10px 30px rgba(212, 175, 55, 0.4);
+            color: #1a1a1a;
+        }
+
+    .ms-2 {
+        margin-left: 10px !important;
+    }
+
+    .mt-4 {
+        margin-top: 25px !important;
+    }
+
+    .mt-5 {
+        margin-top: 50px !important;
+    }
+
+    @@media (max-width: 768px) {
+        .hero-section {
+            padding: 60px 0;
+        }
+
+            .hero-section .display-3 {
+                font-size: 2.2rem;
+            }
+
+            .hero-section .lead {
+                font-size: 1rem;
+            }
+
+        .btn-primary,
+        .btn-outline-light {
+            display: block;
+            width: 100%;
+            margin: 5px 0 !important;
+            padding: 12px 20px;
+            font-size: 0.9rem;
+        }
+
+        .ms-2 {
+            margin-left: 0 !important;
+        }
+
+        .feature-card {
+            margin-bottom: 15px;
+            padding: 20px;
+        }
+
+        .section-title h2 {
+            font-size: 2rem;
+        }
+
+        .hero-tagline {
+            font-size: 0.8rem;
+            letter-spacing: 2px;
+        }
+    }
+
+    @@media (max-width: 480px) {
+        .hero-section {
+            padding: 40px 0;
+        }
+
+            .hero-section .display-3 {
+                font-size: 1.8rem;
+            }
+
+        .feature-icon {
+            width: 60px;
+            height: 60px;
+            line-height: 60px;
+            font-size: 22px;
+        }
+    }
+</style>
